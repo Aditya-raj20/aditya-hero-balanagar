@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Hero • Balanagar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px Arial;color:#18181a;background:#f3f2ef}
+header,footer,nav,main{display:flex;align-items:center;justify-content:space-between;padding:20px 5%;gap:14px;flex-wrap:wrap}
+header{background:white;border-top:5px solid #dd1326}
+b{font:italic 900 23px Arial;letter-spacing:-1px}
+em,small{color:#ce1326}
+small{font:bold 11px Arial;letter-spacing:2px}
+main{min-height:45vh;background:linear-gradient(115deg,#f6f5f2 60%,#deddd9 60%)}
+h1{font:italic 900 clamp(38px,6vw,95px)/.96 Arial;letter-spacing:-.065em;margin:22px 0 36px}
+img{width:54%;height:36vh;object-fit:contain;mix-blend-mode:multiply}
+a{color:inherit;text-underline-offset:5px}
+#spec{display:inline-block;background:#d81025;color:white;padding:15px 21px;text-decoration:none;font-weight:bold}
+nav{background:#151517;color:white;gap:0;padding-block:0}
+button{background:none;border:none;color:inherit;font-weight:bold;cursor:pointer;padding:20px 8px;border-bottom:4px solid transparent}
+button:hover,button[aria-pressed=true]{border-color:#ed2436;background:#303033}
+footer{font-size:13px;line-height:1.8}
+@media(max-width:610px){img{width:100%;height:25vh}main{gap:0}h1{margin:10px 0}button{padding:12px 5px}}
+
+#info{display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;background:white;padding:30px 5%}
+h2{margin:0 0 16px;font-size:24px;letter-spacing:-1px}
+.row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #ddd}
+#resources{display:flex;flex-wrap:wrap;gap:18px;margin:24px 0;font-weight:bold}
+#rates{margin:15px 0}
+#starting{font-weight:bold;font-size:19px}
+#brand{color:#eb3548}
+@media(max-width:750px){#info{grid-template-columns:1fr}main section{width:100%}img{width:100%}}
+</style>
+<header><b>ADITYA <em>HERO</em></b> Balanagar, Hyderabad <a href="#info">Prices & ownership ↓</a></header>
+<main><section><small id="brand"></small>
+<h1 id="model"></h1>
+<p id="starting"></p><a id="spec" target="_blank" rel="noopener">Explore specs ↗</a></section>
+<img id="bike" alt=""></main>
+<nav aria-label="Choose a motorcycle"></nav>
+
+<div id="info">
+<div><h2>Ex-showroom prices</h2><small>HYDERABAD • TELANGANA</small>
+<div id="rates"></div><a id="source" target="_blank" rel="noopener">Check current prices ↗</a></div>
+<div><h2>Specifications</h2><div id="facts"></div><div id="resources"></div>
+<p id="note"></p></div></div>
+<footer><span>Aditya Hero • Independent showroom concept</span>
+<a href="https://www.google.com/maps/search/?api=1&query=Balanagar+Hyderabad" target="_blank">View Balanagar ↗</a></footer>
+<script>
+
+const variants=[
+ [['IBS OBD2B',93000],['ABS OBD2B',98700],['ABS Single Seat',98700],['Dual Channel ABS',111550],['Stealth Edition',116250]],
+ [['Single Disc',112326],['Double Disc',118843]],
+ [['Standard',127000],['4V',134759],['Pro',137000],['ETB',138180],['Carbon',141000]],
+ [['250R',184000],['Carbon',198000]],[]
+];
+const specs=[['124.7 cc','11.4 bhp','10.5 Nm'],['163 cc','15 bhp','14 Nm'],['163.2 cc','17.1 PS','14.6 Nm'],['250 cc','30 PS','25.3 Nm'],['440 cc','27 hp','38 Nm']];
+const rpm=[[8250,6500],[8500,6500],[8750,6500],[9250,7500],[6000,4000]];
+specs.forEach((values,i)=>rpm[i].forEach((r,j)=>values[j+1]+=' @ '+r.toLocaleString('en-IN')+' RPM'));
+const base='https://www.heromotocorp.com';
+const brochures=['hero-commerce/in/en/products/performance/content-fragments/xtreme-125r/assets/specifications/xtreme-125-brochure','hero-aem-website/in/documents/product-brochures/Xtreme160R-Brochure','hero-eds-website/xtreme-160r-4v-new-layout/brochure/xtreme-160r-4v-brochure','hero-eds-website/xtreme-250r/brochure/xtreme-250r-brochure'];
+const money=n=>'₹'+n.toLocaleString('en-IN');
+const row=(a,b)=>'<div class="row"><span>'+a+'</span><strong>'+b+'</strong></div>';
+const link=(a,b)=>'<a target="_blank" rel="noopener" href="'+b+'">'+a+' ↗</a>';
+const hero = "https://www.heromotocorp.com/en-in/products/motorcycles/xtreme-";
+const harley = "https://www.harley-davidson.com/in/en/motorcycles/x-440-t.html";
+const bikes = [
+ ["125R","125r"], ["160R","160r"],
+ ["160R 4V","160r-4v"], ["250R","250r"],
+ ["X440 T","hd"]
+];
+const nav = document.querySelector("nav");
+function selectBike(i){
+ const [name,id] = bikes[i];
+ const hd = id === "hd";
+ brand.textContent = hd ? "HARLEY-DAVIDSON" : "HERO • XTREME";
+ model.textContent = name;
+ if(i===0) brand.textContent="HERO • XTREME • STEALTH BLACK";
+ if(i===3) brand.textContent="HERO • XTREME • CARBON BLACK";
+ if(i===2) brand.textContent = "HERO • XTREME • OCT 2026";
+ if(id==="160r") brand.textContent += " • MATT PEARL WHITE";
+ bike.style.mixBlendMode = [0,2,3].includes(i) ? "normal" : "multiply";
+ document.querySelector("main").style.cssText = [0,3].includes(i) ? "background:#f4f5f6" : i===2 ? "background:black;color:white" : "";
+ bike.style.height = i===0 || i===3 ? "50vh" : "";
+ bike.src = i===0 ? "stealth.png" : i===3 ? "carbon.png" : i===2 ? "160r-new.jpg" : id==="160r" ? "160r-white.png" : hd ? "hd.jpg" : id+".png";
+ bike.alt = brand.textContent+" "+name;
+ 
+ spec.href = hd ? harley : hero+id;
+ starting.textContent=hd?'':money(i===0?116250:i===3?198000:variants[i][0][1])+(i===0?' · Stealth Edition · Ex-showroom':i===3?' · Carbon · Ex-showroom':' onwards · Ex-showroom');
+ rates.innerHTML=hd?'Contact a dealer for the Hyderabad ex-showroom price.':variants[i].map(([a,b])=>row(a,money(b))).join('');
+ source.href=hd?harley:base+'/en-in/motorcycles/xtreme-'+id+'-price-in-hyderabad-in-tlg.html';
+ source.textContent=hd?'Harley-Davidson India ↗':'Verify on Hero MotoCorp ↗';
+ facts.innerHTML=['Displacement','Max power','Max torque'].map((k,j)=>row(k,specs[i][j])).join('');
+ resources.innerHTML=hd?link('Service information','https://serviceinfo.harley-davidson.com/')+link('Owner support','https://www.harley-davidson.com/in/en/customer-service/contact-us.html'):link('Brochure PDF',base+'/content/dam/'+brochures[i]+'.pdf')+link('Owner’s manual',base+'/en-in/services/owner-manual.html');
+ note.textContent=i===3?"AI-edited product image. See the official brochure for exact details.":hd?'Confirm your model year with Harley-Davidson support for the correct manual.':'Select your model and year on the Hero owner’s manual page. Prices may change by variant and date.';
+ 
+ [...nav.children].forEach((button,j)=>
+   button.setAttribute("aria-pressed",i===j));
+}
+bikes.forEach(([name,id],i)=>{
+ const button = document.createElement("button");
+ button.textContent = id==="hd" ? "H-D "+name : "Xtreme "+name;
+ if(i===2) button.textContent += " ★";
+ button.onclick = ()=>selectBike(i);
+ nav.append(button);
+});
+selectBike(0);
+</script></html>
+
+
+
+
+
+
+
+
+
+
